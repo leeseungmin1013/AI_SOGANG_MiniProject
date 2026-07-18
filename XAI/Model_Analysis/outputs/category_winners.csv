@@ -1,0 +1,6 @@
+﻿Evaluation Category,Metric,Most Prominent Model,Score
+Attribution Sign Agreement,Attribution Sign Agreement,Transformer,0.8619554551686835
+Max Attribution Share,Max Attribution Share,CNN,0.5074312639607951
+Attribution Coverage,Attribution Coverage,FNN,0.8606794131794132
+Top-3 Attribution Mass,Top-3 Attribution Mass,CNN,0.8156401164473068
+Explanation Agreement,Explanation Agreement,FNN,0.8647507664749043

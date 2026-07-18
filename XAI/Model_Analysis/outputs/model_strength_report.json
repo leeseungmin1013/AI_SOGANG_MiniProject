@@ -1,0 +1,708 @@
+{
+  "입력_폴더": "C:\\Users\\cwdkh\\OneDrive\\바탕 화면\\새싹프로젝트\\AI_SOGANG_MiniProject\\XAI\\outputs_json",
+  "모델_비교_범위": "모든 모델에 공통으로 존재하는 XAI 방법만 사용",
+  "공통_XAI_방법": [
+    "Integrated Gradients 100 steps",
+    "Integrated Gradients 50 steps",
+    "Occlusion"
+  ],
+  "공통_입력_문장_수": 30,
+  "공통_입력_문장": [
+    "1점도 아깝다 스토리 연출 캐스팅 다 엉망진창임",
+    "가볍게 볼 로맨틱 코미디 찾다가 완전 인생 영화 건짐... 설렘 터짐",
+    "가슴 아픈 역사적 사실을 잘 담아낸 의미 있는 영화입니다. 먹먹하네요.",
+    "개노잼임 ㅡㅡ",
+    "개연성이 밥말아먹었나 스토리가 왜 이 모양임?",
+    "내 돈이랑 시간 돌려내라 ㅋㅋㅋ 감독 누구냐 진짜",
+    "배우들 얼굴 보러 갔다가 힐링 제대로 하고 옴 ㅠㅠ 연기도 찰떡",
+    "배우들의 연기는 명품인데 각본이 너무 쓰레기네요",
+    "뻔하디 뻔한 한국식 억지 감동 짜내기 영화 극혐",
+    "솔직히 재미는 없음... 시간 때우기용도 안됨",
+    "수면제 대신 보면 딱 좋은 훌륭한 영화입니다",
+    "스토리가 지루하고 배우들 연기도 별로네요",
+    "스토리가 지루하긴 한데 배우들은 멋있음",
+    "시간낭비 오지구요 지리구요 다신 안봄 ㅡㅡ",
+    "어설픈 신파보다 백배 천배 낫다. 가슴 먹먹해지는 수작.",
+    "연기도 좋고 영상도 아름답고 음악도 훌륭했지만 정작 스토리가 너무 엉성해서 전체적으로는 실망스러웠습니다.",
+    "연출, 연기, 음악 삼박자가 완벽하다. 꼭 극장가서 보세요.",
+    "오랜만에 가슴 따뜻해지는 웰메이드 영화 한 편 봤네요. 강추!!",
+    "와 진짜 개존잼!!! 꼭보세요 ㅋㅋㅋ",
+    "와... 이런 영화에 내 피 같은 돈을 쓰다니 대단하다",
+    "원작 웹툰이 훨씬 나음.. 실사화는 그냥 폭망 수준",
+    "이 영화 정말 재미있어요 추천합니다",
+    "인생작입니다. 살면서 본 시트콤 중에 감히 최고라고 말하고 싶네요.",
+    "지루해서 중간에 나왔어요 돈날림주의;;;",
+    "처음엔 지루했는데 갈수록 정말 재미있어지네요",
+    "초반엔 오? 하다가 후반 갈수록 산으로 가네 ㅋㅋㅋ 어이없음",
+    "킬링타임으로 제격임 ㅋㅋ 유치하긴 한데 가볍게 웃기 좋네요",
+    "평점 알바들만 넘치네 진짜 돈 아깝다",
+    "평점 왜 이럼? 생각보다 완전 명작인데 억까들 많네",
+    "하도 재밌다길래 봤는데 진짜 개노잼임 절대보지마셈"
+  ],
+  "지표_설명": [
+    {
+      "key": "alignment",
+      "category": "Attribution Sign Agreement",
+      "meaning": "예측 감성과 같은 방향의 attribution score가 전체 설명량에서 차지하는 비율입니다.",
+      "ranking_rule": "예측 방향과 같은 부호의 설명량 비율이 높을수록 이 특성이 두드러진 것으로 봅니다."
+    },
+    {
+      "key": "focus",
+      "category": "Max Attribution Share",
+      "meaning": "가장 큰 절대 score를 가진 단어 하나가 전체 설명량에서 차지하는 비율입니다.",
+      "ranking_rule": "핵심 단어 하나에 설명량이 더 모일수록 이 특성이 두드러진 것으로 봅니다."
+    },
+    {
+      "key": "coverage",
+      "category": "Attribution Coverage",
+      "meaning": "문장 내 단어 중 전체 설명량의 2% 이상을 차지한 단어의 비율입니다.",
+      "ranking_rule": "의미 있는 크기의 설명 신호가 더 많은 단어에 분포할수록 이 특성이 두드러진 것으로 봅니다."
+    },
+    {
+      "key": "top3_share",
+      "category": "Top-3 Attribution Mass",
+      "meaning": "절대 score 기준 상위 3개 단어가 전체 설명량에서 차지하는 비율입니다.",
+      "ranking_rule": "중요 단어 3개에 설명이 선명하게 모일수록 이 특성이 두드러진 것으로 봅니다."
+    },
+    {
+      "key": "method_agreement",
+      "category": "Explanation Agreement",
+      "meaning": "같은 모델 안에서 여러 XAI 방법이 비슷한 핵심 단어를 고르는 정도입니다.",
+      "ranking_rule": "Top-3 단어 겹침과 절대 score 순위 상관이 높을수록 이 특성이 두드러진 것으로 봅니다."
+    }
+  ],
+  "지표_수식": {
+    "alignment": {
+      "formula": "alignment_i = sum(|s_ij| for sign(s_ij)=direction(y_hat_i)) / sum_j |s_ij|",
+      "basis": "signed attribution의 부호가 예측 감성 방향과 일치하는 비율을 봅니다.",
+      "notes": "positive 예측은 양수 score, negative 예측은 음수 score를 예측을 지지하는 설명으로 계산합니다."
+    },
+    "focus": {
+      "formula": "focus_i = max_j |s_ij| / sum_j |s_ij|",
+      "basis": "L1 정규화된 attribution에서 가장 큰 단일 단어의 비중을 보는 방식입니다.",
+      "notes": "값이 높을수록 한 핵심 단어에 설명이 선명하게 집중됩니다."
+    },
+    "coverage": {
+      "formula": "coverage_i = count_j(|s_ij| / sum_k |s_ik| >= 0.02) / n_i",
+      "basis": "L1 정규화된 attribution에서 최소 비중 이상을 가진 단어만 세는 방식입니다.",
+      "notes": "아주 작은 noise성 score를 제외하고, 전체 설명량의 2% 이상을 차지한 단어만 유효 설명 단어로 봅니다."
+    },
+    "top3_share": {
+      "formula": "top3_share_i = sum(top3_j |s_ij|) / sum_j |s_ij|, only if n_i > 3",
+      "basis": "상위 k개 중요 특성의 attribution mass를 보는 feature concentration 방식입니다.",
+      "notes": "현재 k=3로 설정되어 있으며, 단어 수가 3개 이하인 문장은 평균에서 제외합니다."
+    },
+    "method_agreement": {
+      "formula": "method_agreement = mean(top3_jaccard, spearman_abs_rank), only if n_i > 3",
+      "basis": "Top-k 집합 유사도(Jaccard)와 절대 score 순위 상관(Spearman)을 결합합니다.",
+      "notes": "Top-3 비교가 전체 단어 비교가 되지 않도록 단어 수가 3개 이하인 문장은 제외합니다."
+    }
+  },
+  "모델별_요약": [
+    {
+      "Model": "CNN",
+      "Source Method(s)": "Integrated Gradients 100 steps, Integrated Gradients 50 steps, Unigram Occlusion",
+      "Case Count": 90,
+      "Top-3 Eligible Case Count": 87,
+      "Attribution Sign Agreement": 0.8609381434787275,
+      "Max Attribution Share": 0.5074312639607951,
+      "Attribution Coverage": 0.7860205226871894,
+      "Top-3 Attribution Mass": 0.8156401164473068,
+      "Mean Absolute Score": 0.15734367484367484,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "FNN",
+      "Source Method(s)": "Integrated Gradients 100 steps, Integrated Gradients 50 steps, Occlusion",
+      "Case Count": 90,
+      "Top-3 Eligible Case Count": 87,
+      "Attribution Sign Agreement": 0.8190079391255796,
+      "Max Attribution Share": 0.42161051041823255,
+      "Attribution Coverage": 0.8606794131794132,
+      "Top-3 Attribution Mass": 0.7760022991754698,
+      "Mean Absolute Score": 0.11861621493907328,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "Transformer",
+      "Source Method(s)": "Integrated Gradients 100 steps, Integrated Gradients 50 steps, Occlusion",
+      "Case Count": 90,
+      "Top-3 Eligible Case Count": 87,
+      "Attribution Sign Agreement": 0.8619554551686835,
+      "Max Attribution Share": 0.4381573657009124,
+      "Attribution Coverage": 0.8598725348725349,
+      "Top-3 Attribution Mass": 0.775407877458273,
+      "Mean Absolute Score": 0.1573436736790446,
+      "Mean Word Count": 7.233333333333333
+    }
+  ],
+  "방법별_요약": [
+    {
+      "Model": "CNN",
+      "XAI Method": "Filter Activation",
+      "Source Method(s)": "Filter Activation",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.8518582660575612,
+      "Max Attribution Share": 0.3586407253263172,
+      "Attribution Coverage": 0.9032491582491583,
+      "Top-3 Attribution Mass": 0.7216938550828753,
+      "Mean Absolute Score": 0.15734367484367484,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "CNN",
+      "XAI Method": "Integrated Gradients 100 steps",
+      "Source Method(s)": "Integrated Gradients 100 steps",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.8349987474752018,
+      "Max Attribution Share": 0.46060105856281736,
+      "Attribution Coverage": 0.8186580086580086,
+      "Top-3 Attribution Mass": 0.7972817753340455,
+      "Mean Absolute Score": 0.15734367484367484,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "CNN",
+      "XAI Method": "Integrated Gradients 50 steps",
+      "Source Method(s)": "Integrated Gradients 50 steps",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.8348808132881932,
+      "Max Attribution Share": 0.46069375817907526,
+      "Attribution Coverage": 0.8186580086580086,
+      "Top-3 Attribution Mass": 0.7971602302844003,
+      "Mean Absolute Score": 0.15734367484367484,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "CNN",
+      "XAI Method": "N-gram Occlusion",
+      "Source Method(s)": "N-gram Occlusion",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.9638338855770568,
+      "Max Attribution Share": 0.38607369275436076,
+      "Attribution Coverage": 0.8345310245310246,
+      "Top-3 Attribution Mass": 0.762381206789289,
+      "Mean Absolute Score": 0.15734367484367484,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "CNN",
+      "XAI Method": "Unigram Occlusion",
+      "Source Method(s)": "Unigram Occlusion",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.9129348696727875,
+      "Max Attribution Share": 0.6009989751404927,
+      "Attribution Coverage": 0.7207455507455507,
+      "Top-3 Attribution Mass": 0.8524783437234746,
+      "Mean Absolute Score": 0.15734367484367484,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "FNN",
+      "XAI Method": "Integrated Gradients 100 steps",
+      "Source Method(s)": "Integrated Gradients 100 steps",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.7957827852370571,
+      "Max Attribution Share": 0.37850908562340574,
+      "Attribution Coverage": 0.8756313131313131,
+      "Top-3 Attribution Mass": 0.7524344978115053,
+      "Mean Absolute Score": 0.13954838173400674,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "FNN",
+      "XAI Method": "Integrated Gradients 50 steps",
+      "Source Method(s)": "Integrated Gradients 50 steps",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.7960824584068092,
+      "Max Attribution Share": 0.3791125377470288,
+      "Attribution Coverage": 0.8868350168350169,
+      "Top-3 Attribution Mass": 0.7530594331051766,
+      "Mean Absolute Score": 0.14176021646945647,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "FNN",
+      "XAI Method": "LIME",
+      "Source Method(s)": "LIME",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.7905050785512578,
+      "Max Attribution Share": 0.3804558162345519,
+      "Attribution Coverage": 0.8547414622414622,
+      "Top-3 Attribution Mass": 0.7606853377473929,
+      "Mean Absolute Score": 0.09241729728715728,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "FNN",
+      "XAI Method": "Occlusion",
+      "Source Method(s)": "Occlusion",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.8651585737328724,
+      "Max Attribution Share": 0.5072099078842631,
+      "Attribution Coverage": 0.8195719095719096,
+      "Top-3 Attribution Mass": 0.8225129666097273,
+      "Mean Absolute Score": 0.07454004661375661,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "Transformer",
+      "XAI Method": "Attention",
+      "Source Method(s)": "Attention",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.4,
+      "Max Attribution Share": 0.2728113643902032,
+      "Attribution Coverage": 1.0,
+      "Top-3 Attribution Mass": 0.6038476186477763,
+      "Mean Absolute Score": 0.15734471332371333,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "Transformer",
+      "XAI Method": "Integrated Gradients 100 steps",
+      "Source Method(s)": "Integrated Gradients 100 steps",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.8440627303401689,
+      "Max Attribution Share": 0.40106553560535724,
+      "Attribution Coverage": 0.9041967291967292,
+      "Top-3 Attribution Mass": 0.7429922375369842,
+      "Mean Absolute Score": 0.15734367485572318,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "Transformer",
+      "XAI Method": "Integrated Gradients 50 steps",
+      "Source Method(s)": "Integrated Gradients 50 steps",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.7963262507480205,
+      "Max Attribution Share": 0.38743788816933966,
+      "Attribution Coverage": 0.8866462241462242,
+      "Top-3 Attribution Mass": 0.740596701188509,
+      "Mean Absolute Score": 0.15734367133773572,
+      "Mean Word Count": 7.233333333333333
+    },
+    {
+      "Model": "Transformer",
+      "XAI Method": "Occlusion",
+      "Source Method(s)": "Occlusion",
+      "Case Count": 30,
+      "Top-3 Eligible Case Count": 29,
+      "Attribution Sign Agreement": 0.9454773844178614,
+      "Max Attribution Share": 0.5259686733280403,
+      "Attribution Coverage": 0.7887746512746513,
+      "Top-3 Attribution Mass": 0.842634693649326,
+      "Mean Absolute Score": 0.15734367484367484,
+      "Mean Word Count": 7.233333333333333
+    }
+  ],
+  "방법_일관성_요약": [
+    {
+      "Model": "CNN",
+      "Method Pair Count": 87,
+      "Top-3 Jaccard Overlap": 0.7862068965517242,
+      "Spearman Rank Correlation (Absolute Scores)": 0.8167866616142477,
+      "Explanation Agreement": 0.8014967790829859
+    },
+    {
+      "Model": "FNN",
+      "Method Pair Count": 87,
+      "Top-3 Jaccard Overlap": 0.8448275862068966,
+      "Spearman Rank Correlation (Absolute Scores)": 0.8846739467429122,
+      "Explanation Agreement": 0.8647507664749043
+    },
+    {
+      "Model": "Transformer",
+      "Method Pair Count": 87,
+      "Top-3 Jaccard Overlap": 0.6126436781609196,
+      "Spearman Rank Correlation (Absolute Scores)": 0.5425767718871167,
+      "Explanation Agreement": 0.5776102250240182
+    }
+  ],
+  "부문별_두드러진_모델": [
+    {
+      "Evaluation Category": "Attribution Sign Agreement",
+      "Metric": "Attribution Sign Agreement",
+      "Most Prominent Model": "Transformer",
+      "Score": 0.8619554551686835
+    },
+    {
+      "Evaluation Category": "Max Attribution Share",
+      "Metric": "Max Attribution Share",
+      "Most Prominent Model": "CNN",
+      "Score": 0.5074312639607951
+    },
+    {
+      "Evaluation Category": "Attribution Coverage",
+      "Metric": "Attribution Coverage",
+      "Most Prominent Model": "FNN",
+      "Score": 0.8606794131794132
+    },
+    {
+      "Evaluation Category": "Top-3 Attribution Mass",
+      "Metric": "Top-3 Attribution Mass",
+      "Most Prominent Model": "CNN",
+      "Score": 0.8156401164473068
+    },
+    {
+      "Evaluation Category": "Explanation Agreement",
+      "Metric": "Explanation Agreement",
+      "Most Prominent Model": "FNN",
+      "Score": 0.8647507664749043
+    }
+  ],
+  "모델별_XAI_방법_비교_파일": "C:\\Users\\cwdkh\\OneDrive\\바탕 화면\\새싹프로젝트\\AI_SOGANG_MiniProject\\XAI\\Model_Analysis\\outputs\\xai_method_profile_by_model.md",
+  "raw": {
+    "common_methods": [
+      "ig_100",
+      "ig_50",
+      "occlusion"
+    ],
+    "common_text_count": 30,
+    "common_texts": [
+      "1점도 아깝다 스토리 연출 캐스팅 다 엉망진창임",
+      "가볍게 볼 로맨틱 코미디 찾다가 완전 인생 영화 건짐... 설렘 터짐",
+      "가슴 아픈 역사적 사실을 잘 담아낸 의미 있는 영화입니다. 먹먹하네요.",
+      "개노잼임 ㅡㅡ",
+      "개연성이 밥말아먹었나 스토리가 왜 이 모양임?",
+      "내 돈이랑 시간 돌려내라 ㅋㅋㅋ 감독 누구냐 진짜",
+      "배우들 얼굴 보러 갔다가 힐링 제대로 하고 옴 ㅠㅠ 연기도 찰떡",
+      "배우들의 연기는 명품인데 각본이 너무 쓰레기네요",
+      "뻔하디 뻔한 한국식 억지 감동 짜내기 영화 극혐",
+      "솔직히 재미는 없음... 시간 때우기용도 안됨",
+      "수면제 대신 보면 딱 좋은 훌륭한 영화입니다",
+      "스토리가 지루하고 배우들 연기도 별로네요",
+      "스토리가 지루하긴 한데 배우들은 멋있음",
+      "시간낭비 오지구요 지리구요 다신 안봄 ㅡㅡ",
+      "어설픈 신파보다 백배 천배 낫다. 가슴 먹먹해지는 수작.",
+      "연기도 좋고 영상도 아름답고 음악도 훌륭했지만 정작 스토리가 너무 엉성해서 전체적으로는 실망스러웠습니다.",
+      "연출, 연기, 음악 삼박자가 완벽하다. 꼭 극장가서 보세요.",
+      "오랜만에 가슴 따뜻해지는 웰메이드 영화 한 편 봤네요. 강추!!",
+      "와 진짜 개존잼!!! 꼭보세요 ㅋㅋㅋ",
+      "와... 이런 영화에 내 피 같은 돈을 쓰다니 대단하다",
+      "원작 웹툰이 훨씬 나음.. 실사화는 그냥 폭망 수준",
+      "이 영화 정말 재미있어요 추천합니다",
+      "인생작입니다. 살면서 본 시트콤 중에 감히 최고라고 말하고 싶네요.",
+      "지루해서 중간에 나왔어요 돈날림주의;;;",
+      "처음엔 지루했는데 갈수록 정말 재미있어지네요",
+      "초반엔 오? 하다가 후반 갈수록 산으로 가네 ㅋㅋㅋ 어이없음",
+      "킬링타임으로 제격임 ㅋㅋ 유치하긴 한데 가볍게 웃기 좋네요",
+      "평점 알바들만 넘치네 진짜 돈 아깝다",
+      "평점 왜 이럼? 생각보다 완전 명작인데 억까들 많네",
+      "하도 재밌다길래 봤는데 진짜 개노잼임 절대보지마셈"
+    ],
+    "model_summary": [
+      {
+        "model": "cnn",
+        "case_count": 90,
+        "source_methods": [
+          "ig_100",
+          "ig_50",
+          "unigram_occlusion"
+        ],
+        "alignment": 0.8609381434787275,
+        "focus": 0.5074312639607951,
+        "coverage": 0.7860205226871894,
+        "top3_share": 0.8156401164473068,
+        "top3_share_case_count": 87,
+        "avg_abs_score": 0.15734367484367484,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "fnn",
+        "case_count": 90,
+        "source_methods": [
+          "ig_100",
+          "ig_50",
+          "occlusion"
+        ],
+        "alignment": 0.8190079391255796,
+        "focus": 0.42161051041823255,
+        "coverage": 0.8606794131794132,
+        "top3_share": 0.7760022991754698,
+        "top3_share_case_count": 87,
+        "avg_abs_score": 0.11861621493907328,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "transformer",
+        "case_count": 90,
+        "source_methods": [
+          "ig_100",
+          "ig_50",
+          "occlusion"
+        ],
+        "alignment": 0.8619554551686835,
+        "focus": 0.4381573657009124,
+        "coverage": 0.8598725348725349,
+        "top3_share": 0.775407877458273,
+        "top3_share_case_count": 87,
+        "avg_abs_score": 0.1573436736790446,
+        "word_count": 7.233333333333333
+      }
+    ],
+    "method_summary": [
+      {
+        "model": "cnn",
+        "method": "filter_activation",
+        "case_count": 30,
+        "source_methods": [
+          "filter_activation"
+        ],
+        "alignment": 0.8518582660575612,
+        "focus": 0.3586407253263172,
+        "coverage": 0.9032491582491583,
+        "top3_share": 0.7216938550828753,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.15734367484367484,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "cnn",
+        "method": "ig_100",
+        "case_count": 30,
+        "source_methods": [
+          "ig_100"
+        ],
+        "alignment": 0.8349987474752018,
+        "focus": 0.46060105856281736,
+        "coverage": 0.8186580086580086,
+        "top3_share": 0.7972817753340455,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.15734367484367484,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "cnn",
+        "method": "ig_50",
+        "case_count": 30,
+        "source_methods": [
+          "ig_50"
+        ],
+        "alignment": 0.8348808132881932,
+        "focus": 0.46069375817907526,
+        "coverage": 0.8186580086580086,
+        "top3_share": 0.7971602302844003,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.15734367484367484,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "cnn",
+        "method": "ngram_occlusion",
+        "case_count": 30,
+        "source_methods": [
+          "ngram_occlusion"
+        ],
+        "alignment": 0.9638338855770568,
+        "focus": 0.38607369275436076,
+        "coverage": 0.8345310245310246,
+        "top3_share": 0.762381206789289,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.15734367484367484,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "cnn",
+        "method": "unigram_occlusion",
+        "case_count": 30,
+        "source_methods": [
+          "unigram_occlusion"
+        ],
+        "alignment": 0.9129348696727875,
+        "focus": 0.6009989751404927,
+        "coverage": 0.7207455507455507,
+        "top3_share": 0.8524783437234746,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.15734367484367484,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "fnn",
+        "method": "ig_100",
+        "case_count": 30,
+        "source_methods": [
+          "ig_100"
+        ],
+        "alignment": 0.7957827852370571,
+        "focus": 0.37850908562340574,
+        "coverage": 0.8756313131313131,
+        "top3_share": 0.7524344978115053,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.13954838173400674,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "fnn",
+        "method": "ig_50",
+        "case_count": 30,
+        "source_methods": [
+          "ig_50"
+        ],
+        "alignment": 0.7960824584068092,
+        "focus": 0.3791125377470288,
+        "coverage": 0.8868350168350169,
+        "top3_share": 0.7530594331051766,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.14176021646945647,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "fnn",
+        "method": "lime",
+        "case_count": 30,
+        "source_methods": [
+          "lime"
+        ],
+        "alignment": 0.7905050785512578,
+        "focus": 0.3804558162345519,
+        "coverage": 0.8547414622414622,
+        "top3_share": 0.7606853377473929,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.09241729728715728,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "fnn",
+        "method": "occlusion",
+        "case_count": 30,
+        "source_methods": [
+          "occlusion"
+        ],
+        "alignment": 0.8651585737328724,
+        "focus": 0.5072099078842631,
+        "coverage": 0.8195719095719096,
+        "top3_share": 0.8225129666097273,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.07454004661375661,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "transformer",
+        "method": "attention",
+        "case_count": 30,
+        "source_methods": [
+          "attention"
+        ],
+        "alignment": 0.4,
+        "focus": 0.2728113643902032,
+        "coverage": 1.0,
+        "top3_share": 0.6038476186477763,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.15734471332371333,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "transformer",
+        "method": "ig_100",
+        "case_count": 30,
+        "source_methods": [
+          "ig_100"
+        ],
+        "alignment": 0.8440627303401689,
+        "focus": 0.40106553560535724,
+        "coverage": 0.9041967291967292,
+        "top3_share": 0.7429922375369842,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.15734367485572318,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "transformer",
+        "method": "ig_50",
+        "case_count": 30,
+        "source_methods": [
+          "ig_50"
+        ],
+        "alignment": 0.7963262507480205,
+        "focus": 0.38743788816933966,
+        "coverage": 0.8866462241462242,
+        "top3_share": 0.740596701188509,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.15734367133773572,
+        "word_count": 7.233333333333333
+      },
+      {
+        "model": "transformer",
+        "method": "occlusion",
+        "case_count": 30,
+        "source_methods": [
+          "occlusion"
+        ],
+        "alignment": 0.9454773844178614,
+        "focus": 0.5259686733280403,
+        "coverage": 0.7887746512746513,
+        "top3_share": 0.842634693649326,
+        "top3_share_case_count": 29,
+        "avg_abs_score": 0.15734367484367484,
+        "word_count": 7.233333333333333
+      }
+    ],
+    "method_agreement": [
+      {
+        "model": "cnn",
+        "pair_count": 87,
+        "top3_jaccard": 0.7862068965517242,
+        "spearman_abs": 0.8167866616142477,
+        "method_agreement": 0.8014967790829859
+      },
+      {
+        "model": "fnn",
+        "pair_count": 87,
+        "top3_jaccard": 0.8448275862068966,
+        "spearman_abs": 0.8846739467429122,
+        "method_agreement": 0.8647507664749043
+      },
+      {
+        "model": "transformer",
+        "pair_count": 87,
+        "top3_jaccard": 0.6126436781609196,
+        "spearman_abs": 0.5425767718871167,
+        "method_agreement": 0.5776102250240182
+      }
+    ],
+    "category_prominent_models": [
+      {
+        "category": "Attribution Sign Agreement",
+        "metric": "alignment",
+        "model": "transformer",
+        "score": 0.8619554551686835
+      },
+      {
+        "category": "Max Attribution Share",
+        "metric": "focus",
+        "model": "cnn",
+        "score": 0.5074312639607951
+      },
+      {
+        "category": "Attribution Coverage",
+        "metric": "coverage",
+        "model": "fnn",
+        "score": 0.8606794131794132
+      },
+      {
+        "category": "Top-3 Attribution Mass",
+        "metric": "top3_share",
+        "model": "cnn",
+        "score": 0.8156401164473068
+      },
+      {
+        "category": "Explanation Agreement",
+        "metric": "method_agreement",
+        "model": "fnn",
+        "score": 0.8647507664749043
+      }
+    ]
+  }
+}
